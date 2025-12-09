@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Footer = () => {
@@ -10,8 +10,8 @@ const Footer = () => {
         <div className="max-w-4xl mx-auto text-center space-y-8">
           {/* Logo */}
           <div className="animate-fade-in-up">
-            <h3 className="text-3xl font-bold text-primary mb-2">SARRA+</h3>
-            <p className="text-muted-foreground">Let's build something amazing together</p>
+            <h3 className="text-3xl font-bold text-primary mb-2">Innovating the Future</h3>
+            <p className="text-muted-foreground">IoT, Embedded Systems & Smart Technology Solutions</p>
           </div>
 
           {/* Social Links */}
@@ -46,17 +46,6 @@ const Footer = () => {
             >
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                 <Linkedin className="h-5 w-5" />
-              </a>
-            </Button>
-            
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full border-border hover:border-primary hover:bg-primary hover:text-primary-foreground transition-all"
-              asChild
-            >
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                <Twitter className="h-5 w-5" />
               </a>
             </Button>
           </div>

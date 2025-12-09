@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,20 +18,41 @@ const Header = () => {
   }, []);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+          setIsMobileMenuOpen(false);
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        setIsMobileMenuOpen(false);
+      }
     }
   };
 
   const navItems = [
-    { label: "Home", id: "hero" },
-    { label: "Projects", id: "projects" },
-    { label: "Skills", id: "skills" },
-    { label: "About Me", id: "about" },
-    { label: "Contact", id: "contact" },
+    { label: "Home", id: "hero", path: "/" },
+    { label: "About Me", id: "about", path: "/" },
+    { label: "Projects", id: "projects", path: "/" },
+    { label: "Skills", id: "featured-skills", path: "/" },
+    { label: "Community", id: "community", path: "/community" },
+    { label: "Contact", id: "contact", path: "/" },
   ];
+
+  const handleNavClick = (item: any) => {
+    if (item.path === "/community") {
+      navigate("/community");
+      setIsMobileMenuOpen(false);
+    } else {
+      scrollToSection(item.id);
+    }
+  };
 
   return (
     <header
@@ -40,10 +64,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
           <button
-            onClick={() => scrollToSection("hero")}
+            onClick={() => navigate("/")}
             className="text-2xl sm:text-3xl font-bold text-primary tracking-tight hover:scale-105 transition-transform"
           >
-            SARRA+
+            SA
           </button>
 
           {/* Desktop Navigation */}
@@ -51,7 +75,7 @@ const Header = () => {
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => handleNavClick(item)}
                 className="text-sm lg:text-base text-foreground hover:text-primary transition-colors font-medium"
               >
                 {item.label}
@@ -77,7 +101,7 @@ const Header = () => {
               {navItems.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => handleNavClick(item)}
                   className="text-left text-foreground hover:text-primary transition-colors font-medium py-2"
                 >
                   {item.label}

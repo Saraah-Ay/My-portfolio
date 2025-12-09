@@ -28,13 +28,13 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in-up">
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground leading-tight">
-            Welcome to
+            Sarra Ayoub
             <br />
-            <span className="text-primary">Sarra's Originals</span>
+            <span className="text-primary">Where Technology Meets Creativity</span>
           </h1>
           
           <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-            Discover my IT projects, skills, and creative work in IoT, Web Development, and Smart Technologies
+            Exploring IoT, Embedded Systems, and Modern Web Development through innovative projects and smart solutions.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -57,13 +57,6 @@ const Hero = () => {
               Contact Me
             </Button>
           </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-foreground/30 rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-3 bg-primary rounded-full animate-pulse" />
         </div>
       </div>
     </section>

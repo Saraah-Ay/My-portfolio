@@ -1,6 +1,6 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import ProjectCard from "./ProjectCard";
-import { Code2, Lightbulb, Rocket } from "lucide-react";
+import { Code2, Briefcase, Rocket } from "lucide-react";
 
 const ProjectsSection = () => {
   const projects = {
@@ -14,85 +14,92 @@ const ProjectsSection = () => {
         title: "Memora",
         description: "Web-based flashcard app designed to help students learn efficiently with organized decks, editing tools, and self-testing features to boost retention.",
         tags: ["HTML", "CSS", "JavaScript", "PHP", "SQL"],
+        link: "https://memora.kesug.com/",
       },
       {
-        title: "Personal Portfolio",
-        description: "Dynamic personal portfolio showcasing projects, skills, and contact info in a modern, user-friendly design reflecting passion for smart technologies.",
-        tags: ["HTML", "CSS", "JavaScript", "PHP"],
-      },
-    ],
-    skills: [
-      {
-        title: "IoT Development",
-        description: "Expertise in embedded systems, Arduino, ESP32, MQTT protocols, and sensor integration for smart solutions.",
-        tags: ["Arduino", "ESP32", "MQTT", "Sensors"],
-      },
-      {
-        title: "Web Development",
-        description: "Full-stack web development using modern technologies including React, PHP, and database management.",
-        tags: ["React", "JavaScript", "PHP", "MySQL"],
-      },
-      {
-        title: "Mobile Development",
-        description: "Cross-platform mobile application development using Flutter and Dart for Android and iOS.",
-        tags: ["Flutter", "Dart", "Java", "XML"],
-      },
-    ],
-    recent: [
-      {
-        title: "AI & Machine Learning",
-        description: "Experience with NumPy, Pandas, Matplotlib, and Scikit-Learn for data analysis and machine learning projects.",
-        tags: ["Python", "NumPy", "Scikit-Learn"],
-      },
-      {
-        title: "Database Systems",
-        description: "Proficient in both SQL and NoSQL databases including MySQL and MongoDB for efficient data management.",
-        tags: ["MySQL", "MongoDB", "SQL"],
-      },
-      {
-        title: "Project Management",
-        description: "Agile Scrum methodology expertise for efficient project planning and team collaboration.",
-        tags: ["Agile", "Scrum", "Git", "GitHub"],
+        title: "Simple Car Game",
+        description: "Mobile game in Java using Android Studio, includes obstacles and scoring system.",
+        tags: ["Java", "Android Studio", "Mobile"],
       },
     ],
   };
 
-  const categories = [
-    { title: "Trending Projects", icon: Rocket, data: projects.trending },
-    { title: "My Skills Originals", icon: Lightbulb, data: projects.skills },
-    { title: "Recently Added", icon: Code2, data: projects.recent },
+  const workExperience = [
+    {
+      company: "Tunisie Telecom",
+      position: "Summer Internship",
+      period: "June 2025 – July 2025",
+      location: "Regional Directorate of Monastir, Tunisia",
+      description: "Assisted the technical team with field operations, including cable replacement, component handling, and basic maintenance tasks.",
+    },
+    {
+      company: "SYNC",
+      position: "Summer Internship",
+      period: "July 2025 – August 2025",
+      location: "Monastir, Tunisia",
+      description: "Participated in developing and maintaining mobile applications using Flutter.",
+    },
   ];
 
   return (
     <section id="projects" className="py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-16">
-          {categories.map((category, categoryIndex) => (
-            <div key={categoryIndex} className="animate-fade-in-up" style={{ animationDelay: `${categoryIndex * 0.1}s` }}>
-              <div className="flex items-center gap-3 mb-8">
-                <category.icon className="h-8 w-8 text-primary" />
-                <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{category.title}</h2>
-              </div>
-
-              <Carousel
-                opts={{
-                  align: "start",
-                  loop: true,
-                }}
-                className="w-full"
-              >
-                <CarouselContent className="-ml-4">
-                  {category.data.map((project, index) => (
-                    <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                      <ProjectCard {...project} />
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious className="hidden md:flex -left-12 bg-background/80 border-border hover:bg-primary hover:text-primary-foreground" />
-                <CarouselNext className="hidden md:flex -right-12 bg-background/80 border-border hover:bg-primary hover:text-primary-foreground" />
-              </Carousel>
+          {/* Projects Section */}
+          <div className="animate-fade-in-up">
+            <div className="flex items-center gap-3 mb-8">
+              <Rocket className="h-8 w-8 text-primary" />
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Projects</h2>
             </div>
-          ))}
+
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {projects.trending.map((project, index) => (
+                  <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                    <ProjectCard {...project} alwaysShowText={true} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="hidden md:flex -left-12 bg-background/80 border-border hover:bg-primary hover:text-primary-foreground" />
+              <CarouselNext className="hidden md:flex -right-12 bg-background/80 border-border hover:bg-primary hover:text-primary-foreground" />
+            </Carousel>
+          </div>
+
+          {/* Work Experience Section */}
+          <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+            <div className="flex items-center gap-3 mb-8">
+              <Briefcase className="h-8 w-8 text-primary" />
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Work Experience</h2>
+            </div>
+
+            <div className="grid gap-6">
+              {workExperience.map((job, index) => (
+                <div
+                  key={index}
+                  className="bg-card border border-border rounded-lg p-6 hover:border-primary transition-colors animate-fade-in-up"
+                  style={{ animationDelay: `${(index + 2) * 0.1}s` }}
+                >
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">{job.company}</h3>
+                      <p className="text-lg text-primary font-semibold">{job.position}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm text-gray-400">{job.period}</p>
+                      <p className="text-sm text-gray-500">{job.location}</p>
+                    </div>
+                  </div>
+                  <p className="text-base text-gray-300 leading-relaxed">{job.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
