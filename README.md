@@ -1,26 +1,42 @@
-# Welcome to your Lovable project
+# Portfolio Web Application
+A modern, responsive personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and shadcn/ui.
+This project showcases my skills, projects, and professional background as a Computer Systems Engineering graduate specialized in IoT, Mobile Development, and AI.
 
-## Project info
-
+## 🌐 Live Demo
 **URL**: https://lovable.dev/projects/3ae75f7e-78af-40e4-bd4c-f5eae883764b
 
-## How can I edit this code?
+## 📌 About the Project
 
-There are several ways of editing your application.
+This portfolio was designed to present my technical expertise and projects in a clean and interactive way. It highlights my experience in:
 
-**Use Lovable**
+Full-stack development
+Mobile development (Flutter)
+IoT and embedded systems
+AI-based safety systems
+The UI is fully responsive and optimized for both desktop and mobile devices.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3ae75f7e-78af-40e4-bd4c-f5eae883764b) and start prompting.
+**🛠️ Built With**
+⚡ Vite
+⚛️ React
+🟦 TypeScript
+🎨 Tailwind CSS
+🧩 shadcn/ui
 
-Changes made via Lovable will be committed automatically to this repo.
 
-**Use your preferred IDE**
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-Follow these steps:
+**📁 Project Structure**
+
+src/
+├── components/     # Reusable UI components
+├── pages/          # Application pages
+├── hooks/          # Custom React hooks
+├── lib/            # Utilities and helpers
+├── styles/         # Global styles
+
+
+**🚀 Getting Started**
 
 ```sh
 # Step 1: Clone the repository using the project's Git URL.
@@ -62,12 +78,30 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/3ae75f7e-78af-40e4-bd4c-f5eae883764b) and click on Share -> Publish.
+This project can be deployed easily using:
 
-## Can I connect a custom domain to my Lovable project?
+Lovable Platform (recommended)
+Vercel
+Netlify
+GitHub Pages
 
-Yes, you can!
+To deploy via Lovable:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Open the project → Click Share → Publish
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 📄 Features
+Fully responsive modern UI
+Clean component architecture
+Fast performance with Vite
+Reusable UI components (shadcn/ui)
+Professional portfolio layout
+SEO-friendly structure
+
+**👨‍💻 Author**
+
+Sarra Ayoub
+Computer Systems Engineering Graduate (IoT & Embedded Systems)
+
+📧 Email: ayoub.sarra7@gmail.com
+📍 Location: Tunisia
+💼 Focus: Full-Stack | Flutter | IoT | AI Systems
