@@ -2,8 +2,7 @@
 A modern, responsive personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and shadcn/ui.
 This project showcases my skills, projects, and professional background as a Computer Systems Engineering graduate specialized in IoT, Mobile Development, and AI.
 
-## 🌐 Live Demo
-**URL**: https://lovable.dev/projects/3ae75f7e-78af-40e4-bd4c-f5eae883764b
+
 
 ## 📌 About the Project
 
